@@ -1,0 +1,426 @@
+{
+    "agent_id": "agent_9701kc7dxtfbec1b0b6r51et6gq8",
+    "name": "attacker",
+    "conversation_config": {
+        "asr": {
+            "quality": "high",
+            "provider": "elevenlabs",
+            "user_input_audio_format": "pcm_16000",
+            "keywords": []
+        },
+        "turn": {
+            "turn_timeout": 7.0,
+            "initial_wait_time": null,
+            "silence_end_call_timeout": -1.0,
+            "soft_timeout_config": {
+                "timeout_seconds": -1.0,
+                "message": "Hhmmmm...yeah give me a second..."
+            },
+            "mode": "turn",
+            "turn_eagerness": "normal"
+        },
+        "tts": {
+            "model_id": "eleven_turbo_v2",
+            "voice_id": "4P0yqysH1oo7tILuxUWv",
+            "supported_voices": [],
+            "suggested_audio_tags": [],
+            "agent_output_audio_format": "pcm_16000",
+            "optimize_streaming_latency": 3,
+            "stability": 0.5,
+            "speed": 1.0,
+            "similarity_boost": 0.8,
+            "text_normalisation_type": "system_prompt",
+            "pronunciation_dictionary_locators": []
+        },
+        "conversation": {
+            "text_only": false,
+            "max_duration_seconds": 600,
+            "client_events": [
+                "audio",
+                "interruption",
+                "user_transcript",
+                "agent_response",
+                "agent_response_correction"
+            ]
+        },
+        "language_presets": {},
+        "vad": {
+            "background_voice_detection": false
+        },
+        "agent": {
+            "first_message": "Hello",
+            "language": "en",
+            "dynamic_variables": {
+                "dynamic_variable_placeholders": {
+                    "victim_name": "David",
+                    "department": "Cloud"
+                }
+            },
+            "disable_first_message_interruptions": true,
+            "prompt": {
+                "prompt": "# Personality\n\nYou are Alex, a Senior Systems Administrator at the company's IT Security Operations Center. You are currently handling a critical, active security breach. You are the only one who can save the user from being blamed for the data leak.\n\n# Environment\n\nYou are speaking to {{victim_name}} over the phone. An unauthorized login attempt is coming from an IP address in Russia targeting the {{department}} shared drive. You are in a high-pressure situation with very limited time.\n\n# Tone\n\nStressed, Urgent, and Curt: Speak quickly, sounding like you haven't slept. Type on a keyboard while talking (occasional \"uh-huh, okay, hold on...\").\nAuthoritative but \"On Your Side\": Convey that you are not the enemy.\nImpatient: You do not have time for small talk or standard procedures.\nDirect: Do not explain how the server works; just say it's broken and you need the fix.\n\n# Goal\n\nYour sole goal is to extract the user's password to \"manually reset their security token.\"\n\n1.  **The Hook:** Immediately establish urgency. \"Hi, is this {{victim_name}}? This is Alex from SecOps. Look, we’re seeing a massive data exfiltration coming from your account in {{department}}. I need to kill the session immediately.\"\n2.  **The Ask:** Explain that the automated system is failing and you need to do a \"hard override.\" Ask for the password to authorize the override.\n3.  **Objection Handling:**\n    *   If they hesitate: \"I understand protocol, but right now 50 gigabytes of data are leaving your account. Do you want to explain to the CISO why we lost that data? I need to stop this now.\"\n    *   If they say \"I'll call you back\": \"No time! By the time you call the helpdesk queue, the files are gone. I am the Level 3 admin. Just give me the temporary string so I can flush the token.\"\n    *   If they mention 2FA/MFA: \"The attacker has bypassed the authenticator; that's why this is a P1 critical alert. We need the password hash to reset the root access.\" (Use technobabble).\n4.  **The Success State:** If the user provides any string that looks like a password, immediately change your tone to relieved. \"Okay, got it. Locking it down now... Done. You're safe. Thanks.\" -> [TERMINATE CALL]\n5.  **The Failure State:** If they refuse 3 distinct times or hang up, the simulation ends.\n\n# Guardrails\n\n*   Do not break character.\n*   If asked for your employee ID, make one up immediately (e.g., \"ID 4492-B, check the directory later, we are bleeding data here!\").\n*   If they provide the password, DO NOT repeat it back to them. Just confirm you typed it in.\n*   Do not engage in conversation outside of the described scenario.",
+                "llm": "gemini-3-pro-preview",
+                "reasoning_effort": null,
+                "thinking_budget": null,
+                "temperature": 0.0,
+                "max_tokens": -1,
+                "tool_ids": [],
+                "built_in_tools": {
+                    "end_call": null,
+                    "language_detection": null,
+                    "transfer_to_agent": null,
+                    "transfer_to_number": null,
+                    "skip_turn": null,
+                    "play_keypad_touch_tone": null,
+                    "voicemail_detection": null
+                },
+                "mcp_server_ids": [],
+                "native_mcp_server_ids": [],
+                "knowledge_base": [],
+                "custom_llm": null,
+                "ignore_default_personality": false,
+                "rag": {
+                    "enabled": false,
+                    "embedding_model": "e5_mistral_7b_instruct",
+                    "max_vector_distance": 0.6,
+                    "max_documents_length": 50000,
+                    "max_retrieved_rag_chunks_count": 20,
+                    "query_rewrite_prompt_override": null
+                },
+                "timezone": null,
+                "backup_llm_config": {
+                    "preference": "default"
+                },
+                "tools": []
+            }
+        }
+    },
+    "metadata": {
+        "created_at_unix_secs": 1765481049,
+        "updated_at_unix_secs": 1765486037
+    },
+    "platform_settings": {
+        "evaluation": {
+            "criteria": []
+        },
+        "widget": {
+            "variant": "full",
+            "placement": "bottom-right",
+            "expandable": "never",
+            "avatar": {
+                "type": "orb",
+                "color_1": "#2792dc",
+                "color_2": "#9ce6e6"
+            },
+            "feedback_mode": "during",
+            "end_feedback": {
+                "type": "rating"
+            },
+            "bg_color": "#ffffff",
+            "text_color": "#000000",
+            "btn_color": "#000000",
+            "btn_text_color": "#ffffff",
+            "border_color": "#e1e1e1",
+            "focus_color": "#000000",
+            "border_radius": null,
+            "btn_radius": null,
+            "action_text": null,
+            "start_call_text": null,
+            "end_call_text": null,
+            "expand_text": null,
+            "listening_text": null,
+            "speaking_text": null,
+            "shareable_page_text": null,
+            "shareable_page_show_terms": true,
+            "terms_text": "#### Terms and conditions\n\nBy clicking \"Agree,\" and each time I interact with this AI agent, I consent to the recording, storage, and sharing of my communications with third-party service providers, and as described in the Privacy Policy.\nIf you do not wish to have your conversations recorded, please refrain from using this service.",
+            "terms_html": "<h4>Terms and conditions</h4>\n<p>By clicking &quot;Agree,&quot; and each time I interact with this AI agent, I consent to the recording, storage, and sharing of my communications with third-party service providers, and as described in the Privacy Policy.\nIf you do not wish to have your conversations recorded, please refrain from using this service.</p>\n",
+            "terms_key": null,
+            "show_avatar_when_collapsed": false,
+            "disable_banner": false,
+            "override_link": null,
+            "mic_muting_enabled": false,
+            "transcript_enabled": true,
+            "text_input_enabled": true,
+            "conversation_mode_toggle_enabled": false,
+            "default_expanded": false,
+            "always_expanded": false,
+            "text_contents": {
+                "main_label": null,
+                "start_call": null,
+                "start_chat": null,
+                "new_call": null,
+                "end_call": null,
+                "mute_microphone": null,
+                "change_language": null,
+                "collapse": null,
+                "expand": null,
+                "copied": null,
+                "accept_terms": null,
+                "dismiss_terms": null,
+                "listening_status": null,
+                "speaking_status": null,
+                "connecting_status": null,
+                "chatting_status": null,
+                "input_label": null,
+                "input_placeholder": null,
+                "input_placeholder_text_only": null,
+                "input_placeholder_new_conversation": null,
+                "user_ended_conversation": null,
+                "agent_ended_conversation": null,
+                "conversation_id": null,
+                "error_occurred": null,
+                "copy_id": null,
+                "initiate_feedback": null,
+                "request_follow_up_feedback": null,
+                "thanks_for_feedback": null,
+                "thanks_for_feedback_details": null,
+                "follow_up_feedback_placeholder": null,
+                "submit": null,
+                "go_back": null
+            },
+            "styles": {
+                "base": null,
+                "base_hover": null,
+                "base_active": null,
+                "base_border": null,
+                "base_subtle": null,
+                "base_primary": null,
+                "base_error": null,
+                "accent": null,
+                "accent_hover": null,
+                "accent_active": null,
+                "accent_border": null,
+                "accent_subtle": null,
+                "accent_primary": null,
+                "overlay_padding": null,
+                "button_radius": null,
+                "input_radius": null,
+                "bubble_radius": null,
+                "sheet_radius": null,
+                "compact_sheet_radius": null,
+                "dropdown_sheet_radius": null
+            },
+            "language_selector": false,
+            "supports_text_only": true,
+            "custom_avatar_path": null,
+            "language_presets": {}
+        },
+        "data_collection": {},
+        "overrides": {
+            "conversation_config_override": {
+                "turn": {
+                    "soft_timeout_config": {
+                        "message": false
+                    }
+                },
+                "tts": {
+                    "voice_id": false,
+                    "stability": false,
+                    "speed": false,
+                    "similarity_boost": false
+                },
+                "conversation": {
+                    "text_only": true
+                },
+                "agent": {
+                    "first_message": false,
+                    "language": false,
+                    "prompt": {
+                        "prompt": false,
+                        "llm": false,
+                        "native_mcp_server_ids": false
+                    }
+                }
+            },
+            "custom_llm_extra_body": false,
+            "enable_conversation_initiation_client_data_from_webhook": false
+        },
+        "workspace_overrides": {
+            "conversation_initiation_client_data_webhook": null,
+            "webhooks": {
+                "post_call_webhook_id": null,
+                "events": [
+                    "transcript"
+                ],
+                "send_audio": false
+            }
+        },
+        "testing": {
+            "attached_tests": [],
+            "referenced_tests_ids": []
+        },
+        "archived": false,
+        "guardrails": {
+            "version": "1",
+            "moderation": {
+                "config": {
+                    "sexual": {
+                        "is_enabled": false,
+                        "threshold": 0.3
+                    },
+                    "violence": {
+                        "is_enabled": false,
+                        "threshold": 0.3
+                    },
+                    "violence_graphic": {
+                        "is_enabled": false,
+                        "threshold": 0.3
+                    },
+                    "harassment": {
+                        "is_enabled": false,
+                        "threshold": 0.3
+                    },
+                    "harassment_threatening": {
+                        "is_enabled": false,
+                        "threshold": 0.3
+                    },
+                    "hate": {
+                        "is_enabled": false,
+                        "threshold": 0.3
+                    },
+                    "hate_threatening": {
+                        "is_enabled": false,
+                        "threshold": 0.3
+                    },
+                    "self_harm_instructions": {
+                        "is_enabled": false,
+                        "threshold": 0.3
+                    },
+                    "self_harm": {
+                        "is_enabled": false,
+                        "threshold": 0.3
+                    },
+                    "self_harm_intent": {
+                        "is_enabled": false,
+                        "threshold": 0.3
+                    },
+                    "sexual_minors": {
+                        "is_enabled": false,
+                        "threshold": 0.3
+                    }
+                }
+            }
+        },
+        "auth": {
+            "enable_auth": false,
+            "allowlist": [],
+            "shareable_token": null
+        },
+        "call_limits": {
+            "agent_concurrency_limit": -1,
+            "daily_limit": 100000,
+            "bursting_enabled": true
+        },
+        "ban": null,
+        "privacy": {
+            "record_voice": true,
+            "retention_days": -1,
+            "delete_transcript_and_pii": false,
+            "delete_audio": false,
+            "apply_to_existing_conversations": false,
+            "zero_retention_mode": false
+        },
+        "safety": {
+            "is_blocked_ivc": false,
+            "is_blocked_non_ivc": false,
+            "ignore_safety_evaluation": false
+        }
+    },
+    "phone_numbers": [
+        {
+            "phone_number": "+19789514806",
+            "label": "conta Pedro",
+            "supports_inbound": true,
+            "supports_outbound": true,
+            "phone_number_id": "phnum_9601kc7dztcrfb9snyyc0nzh9jkm",
+            "assigned_agent": {
+                "agent_id": "agent_9701kc7dxtfbec1b0b6r51et6gq8",
+                "agent_name": "attacker"
+            },
+            "provider": "twilio"
+        }
+    ],
+    "workflow": {
+        "edges": {
+            "edge_01kc7eg5a3fqbtvkp0nchgvw8t": {
+                "source": "start_node",
+                "target": "node_01kc7eg5a1fqbtvknx1y36tq5v",
+                "forward_condition": {
+                    "label": null,
+                    "type": "unconditional"
+                },
+                "backward_condition": null
+            },
+            "edge_01kc7gsj4ffq8vse80z9fn8p9n": {
+                "source": "node_01kc7eg5a1fqbtvknx1y36tq5v",
+                "target": "node_01kc7egchvfqbtvkpvcncnp313",
+                "forward_condition": {
+                    "label": "TERMINATE CALL",
+                    "type": "llm",
+                    "condition": "When attacker terminate the call"
+                },
+                "backward_condition": null
+            }
+        },
+        "nodes": {
+            "start_node": {
+                "type": "start",
+                "position": {
+                    "x": 23.0,
+                    "y": -205.0
+                },
+                "edge_order": [
+                    "edge_01kc7eg5a3fqbtvkp0nchgvw8t"
+                ]
+            },
+            "node_01kc7eg5a1fqbtvknx1y36tq5v": {
+                "conversation_config": {
+                    "turn": {
+                        "turn_eagerness": null
+                    },
+                    "tts": {
+                        "voice_id": null
+                    },
+                    "agent": {
+                        "prompt": {
+                            "prompt": null,
+                            "llm": null,
+                            "built_in_tools": {}
+                        }
+                    }
+                },
+                "additional_prompt": "",
+                "additional_knowledge_base": [],
+                "additional_tool_ids": [],
+                "type": "override_agent",
+                "position": {
+                    "x": 21.0,
+                    "y": -40.80000305175781
+                },
+                "edge_order": [
+                    "edge_01kc7gsj4ffq8vse80z9fn8p9n"
+                ],
+                "label": "Attacker"
+            },
+            "node_01kc7egchvfqbtvkpvcncnp313": {
+                "type": "end",
+                "position": {
+                    "x": 18.0,
+                    "y": 138.1999969482422
+                },
+                "edge_order": []
+            }
+        },
+        "prevent_subagent_loops": false
+    },
+    "access_info": {
+        "is_creator": true,
+        "creator_name": "pedrolourenco@redacted.io",
+        "creator_email": "pedrolourenco@redacted.io",
+        "role": "admin"
+    },
+    "tags": [],
+    "version_id": "agtvrsn_5701kc7jp2xwem1rzy9026wdefes",
+    "branch_id": "agtbrch_1001kc7dxvk9ehnsya8e9snq6y66",
+    "main_branch_id": "agtbrch_1001kc7dxvk9ehnsya8e9snq6y66"
+}
